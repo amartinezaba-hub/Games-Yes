@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMES, YES</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    /* Navbar translúcida i fixa */
+    .custom-navbar {
+      background-color: rgba(0, 0, 0, 0.8); /* negre amb transparència */
+      backdrop-filter: blur(6px); /* efecte difuminat */
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1000;
+    }
+
+    /* Evita que el contingut quedi sota la navbar */
+    body {
+      padding-top: 120px;
+      background-color: #222;
+      color: white;
+      padding-bottom: 140px;
+    }
+
+    /* Enllaços del navbar */
+    .navbar .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 10px;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    /* Hover */
+    .navbar .nav-link:hover {
+      color: #af9cd9 !important;
+      transform: scale(1.05);
+    }
+
+    /* Actiu / clicat */
+    .navbar .nav-link.active,
+    .navbar .nav-link:focus,
+    .navbar .nav-link:active {
+      color: #af9cd9 !important;
+      border-bottom: 2px solid #5b27e1;
+    }
+
+    /* Canvi lleuger en fer scroll */
+    .custom-navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.9);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+
+    .h1 {
+      text-align: center;
+      margin: 40px;
+      color:#FFA06D;
+    }
+    .accordion{
+      border-radius: 8px;
+      margin-left: 8px;
+      margin-right: 8px;
+    }
+    .accordion-item{
+      background-color:#f4f1e9;
+      border: none;
+      margin-bottom: 10px;
+    }
+    .accordion-button{
+      background-color:#af9cd9
+;
+      color:#333;
+    }
+    .accordion-button:not(.collapsed){
+      background-color:#af9cd9
+;
+      color: white;
+      box-shadow: none;
+    }
+    .accordion-button:focus{
+      box-shadow: none;
+      border-color: transparent;
+    }
+    .accordion-button:focus,
+    .accordion-button:active,
+    .accordion-button:not(.collapsed) {
+      background-color: #5b27e1; /* color al estar activo */
+      color: #af9cd9;
+    }
+    /*Estrelles valoracions videojocs*/
+    .checked {
+      color: orange;
+    }
+
+    .video-trailer{
+      width: 100%;
+      height:auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    /*Cards Esdeveniments i Torneigs*/
+    .card{
+      background-color: #333;
+      color: white;
+      margin: auto;
+      max-width: 1250px;
+      border-radius: 8px;
+      box-shadow: 0 0 15 px rgba(255,160,109,0.3);
+    }
+    .text-body-secondary{
+      color: white !important;
+    }
+    .img-fluid {
+      border-radius: 8px 0 0 8px;
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+    }
+    /* FOOTER */
+    .footer {
+      padding: 20px 10px;
+      text-align: left;
+      background-color: #af9cd9;
+      color: white;
+      margin-top: 40px;
+      margin-bottom: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark custom-navbar">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img src="Visuals/Games, Yes! logo.png" width="120" height="120" alt="Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#JocsDestacats">Jocs Destacats</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#EsdevenimentsiTornejos">Esdeveniments i Tornejos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#IniciaSessió">Inicia sessió</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#Registra't">Registra't</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#Posa't en Contacte">Posa't en Contacte</a>
+            </li>
+          </ul>
+
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Busca..." aria-label="Buscar">
+            <button class="btn btn-outline-light" type="submit">Buscar</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- FINAL NAVBAR -->
+
+  <!-- Carrousel-->
+    <div id="carouselExample" class="carousel slide">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="Visuals/Congresos/Congreso 1.jpg" class="d-block w-100" height="300">
+          </div>
+          <div class="carousel-item">
+            <img src="Visuals/Congresos/Congreso 2.jpg" class="d-block w-100" height="300">
+          </div>
+          <div class="carousel-item">
+            <img src="Visuals/Congresos/Congreso 3.png" class="d-block w-100" height="300">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+   <!--Jocs Destacats-->
+  <section id="JocsDestacats" style="height:auto; background-color:#111; color:white ">
+    <h1 class="text-center pt-5">Jocs Destacats</h1>
+    <div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        Kingdom Come: Deliverance 2
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body d-flex gap-3 flex-wrap">
+        <div style="flex: 1;">
+        <p><strong> Dissenyador:</strong> Viktor Bocan</p>
+        <p><strong>Plataformes:</strong> PC, PS5, XBox Series</p>
+        <p> <strong>Gèneres:</strong> Videojoc d'aventures, Videojoc de rol d'acció</p>
+        <p>Kingdom Come: Deliverance 2 és un RPG d'acció a càrrec de Warhorse Studios i Deep Silver. Ambientat al caos de la guerra civil que va arrasar Bohèmia al segle XV. Ets Henry de Skalice, un home corrent amb una història extraordinària. Deixa't portar per un relat apassionant de venjança, traïció i descobriment, i acompanya Henry des de la penombra d'una humil forja fins a la mateixa cort del rei. Ajuda'l a trobar una raó de ser en un món medieval tan bonic com brutal.</p>
+        <strong> Valoració</strong>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+        </div>
+        <div style="width: 250px; flex-shrink: 0;">
+        <video src="Visuals/Trailers/Trailer Kingdom Come Deliverance 2.mp4" class="video-trailer" controls autoplay></video>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+      <div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+      Donkey Kong Bananza
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body d-flex gap-3 flex-wrap">
+        <div style="flex: 1;">
+        <p><strong> Dissenyador:</strong>  Nintendo Entertainment Planning & Development</p>
+        <p><strong>Plataformes:</strong> Nintendo Switch 2</p>
+        <p> <strong>Gèneres:</strong>  Videojoc de plataformes, Videojoc d'acció i aventura</p>
+        <p>Donkey Kong Bananza és un videojoc de plataformes a càrrec de Nintendo per a Nintendo Switch 2. Ajuda Donkey Kong a obrir-se pas per les profunditats del món subterrani. A mesura que baixi, anirà descobrint llocs cada cop més al·lucinants!</p>
+        <strong> Valoració</strong>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>      
+          <div style="width: 250px; flex-shrink: 0;">
+          <video src="Visuals/Trailers/Trailer Donkey Kong Bananza.mp4" class="video-trailer" controls autoplay></video>
+          </div>
+      </div>
+    </div>
+  </div>
+  </div>
+      </div>
+            <div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        Clair Obscur: Expedition 33
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+        <div class="accordion-body d-flex gap-3 flex-wrap">
+        <div style="flex: 1; min-width: 0;">        
+        <p><strong> Dissenyador:</strong> Sandfall Interactive, Sandfall S.A.S.</p>
+        <p><strong>Plataformes:</strong> PS5, Xbox Series X i Series S, GeForce Now, Xbox Cloud Gaming, Microsoft Windows</p>
+        <p> <strong>Gèneres:</strong> Videojoc de rol, Videojoc d'acció, Videojoc d'aventures</p>
+        <p>Clair Obscur: Expedition 33 és un RPG a càrrec de Sandfall Interactive i Kepler Interactive. Guia a l'expedició 33 en el seu viatge per destruir la Peintresse perquè no pinti la mort. Explora un món de somni inspirat per la França de la Belle Époque i combat enemics únics en aquest joc de rol per torns amb mecàniques en temps real.</p>
+        <strong> Valoració</strong>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>
+          <span class="fa fa-star checked"></span>      
+          <div style="width: 250px; flex-shrink: 0;">
+          <video src="Visuals/Trailers/Trailer Clair Obscur Expedition 33.mp4" class="video-trailer" controls autoplay></video>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+          </div>
+  </section>
+
+  <!-- Secció Esdeveniments i Tornejos-->
+  <section id="EsdevenimentsiTornejos" style="height:auto; background-color:#222;color:white">
+    <h1 class="text-center pt-5">Esdeveniments i Tornejos</h1>
+    <div class="card mb-3" style="max-width: 1250px; margin: 0 auto;">
+        <div class="row g-0">
+    <div class="col-md-4">
+      <img src="Visuals/Logos/Logo BCN GAME FEST.jpg" class="img-fluid rounded-start" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">BCN GAME FEST</h5>
+                <p class="card-text"><small class="text-body-secondary">Esdeveniment</small></p>
+        <p class="card-text">En la ciutat de Barcelona es porta a terme el festival de videjocs més gran d'Espanya. BCN GAME FEST neix com el hub definitiu on líders de la indústria, ments creatives i projectes innovadors s'uneixen per donar forma al futur dels videjocs.</p>
+        <ul>
+          <li>Conferències i panells sobre la indústria del videojoc.</li>
+          <li>Reunions de negocis entre professionals, estudis i editors.</li>
+          <li>Més de 200 estands de jocs, estudis, serveis i merchandising.</li>
+        </ul>
+        <p class="card-text"> <strong>Ubicació:</strong></p> 
+        <p class="card-text">Farga Centre d'Activitats. C.Barcelona, 2.08901, L'Hospitalet de Llobregat.</p>
+        <p class="card-text"><small class="text-body-secondary">10 al 12 d'octubre de 2025</small></p>
+                <a href="https://bcngamefest.com/ca/" target="_blank"><button class="btn btn-danger" type="button">Per més informació visita la web!</button></a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+ <div class="card mb-3" style="max-width: 1250px;">
+        <div class="row g-0">
+    <div class="col-md-4">
+      <img src="Visuals/Logos/Logo ICE barcelona.jpg" class="img-fluid rounded-start" height="400" width="400">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">ICE Barcelona 2026</h5>
+                        <p class="card-text"><small class="text-body-secondary">Esdeveniment</small></p>
+        <p class="card-text">La Fira ICE Barcelona 2026 serà la reunió mundial més gran de la indústria del joc, que tindrà lloc del 19 al 21 de gener de 2026. La Fira Barcelona Gran Via acollirà el ICE Barcelona 2026, que reuneix operadors de jocs, proveïdors i innovadors tecnològics.Ofereix valuosos oportunitats de networking amb més de 55.000 professionals del gaming, 630 expositors i 384 oradors de tot arreu del món.</p>
+        <p class="card-text"> <strong>Ubicació:</strong></p> 
+        <p class="card-text">Fira Barcelona Gran Via, Av. Joan Carles I, 64, 08908 Barcelona, España</p>
+        <ul>
+          <li>Dilluns 19 de gener de 2026, 10:00 - 18:00 CET</li>
+          <li>Dimarts 20 de gener de 2026, 10:00 - 18:00 CET</li>
+          <li>Dimecres 21 de gener de 2026, 10:00 - 16:00 CET</li>
+        </ul>
+        <p class="card-text"><small class="text-body-secondary">19 al 21 de gener de 2026</small></p>
+                <a href="https://www.icegaming.com/es/" target="_blank"><button class="btn btn-danger" type="button">Per més informació visita la web!</button></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3" style="max-width: 1250px;">
+        <div class="row g-0">
+    <div class="col-md-4">
+      <img src="Visuals/Logos/Logo SAGA 2025.jpg" class="img-fluid rounded-start" height="400" width="400">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">SAGA 2025</h5>
+                        <p class="card-text"><small class="text-body-secondary">Torneig</small></p>
+        <p class="card-text">La quarta edició de SAGA, la fira de referència del videojoc en català. 
+Des de jocs populars fins a les últimes estrenes, una nova zona fighting dedicada als videojocs de lluita i tornejos oficials d’esports electrònics amb retransmissió en català.
+Serà una jornada dedicada als estudiants, amb tallers i sessions informatives perquè descobreixin les possibilitats formatives i sortides laborals del sector dels videojocs. Dissabte serà el dia de més joc, amb l’inici de les competicions principals i el talent creatiu local com a protagonista: a la tarda es lliuraran els Premis SAGA als millors videojocs en català. Per tancar el saló, diumenge serà un dia d’activitats especialment pel públic familiar.</p>
+        <p class="card-text"> <strong>Ubicació:</strong></p> 
+        <p class="card-text">La Farga de l'Hospitalet, Barcelona</p>
+        <p class="card-text"><small class="text-body-secondary">28 al 30 de novembre de 2025</small></p>
+                <a href="https://saga.cat" target="_blank"><button class="btn btn-danger" type="button">Per més informació visita la web!</button></a>
+      </div>
+    </div>
+  </div>
+</div>
+  </section>
+
+</section>
+  <section id="Registra't" style="height:auto; background-color:#111; color:white ">
+<div class="container">
+  <div class="row">
+    <div class="col" > 
+<!--PER REGISTRAR-TE SI NO TENS COMTE-->   
+    <h2>Registrar-se</h2>
+          <form style="margin-bottom: 40px;">
+            <label>Nom d'usuari:</label><br>
+            <input type="text" name="usuari"><br><br>
+
+            <label>Correu electrònic:</label><br>
+            <input type="email" name="email"><br><br>
+
+            <label>Contrasenya:</label><br>
+            <input type="password" name="contrasenya"><br><br>
+
+            <button class="btn btn-primary" type="submit">Registrar-se</button>
+          </form>
+  
+    </div>
+<!--PER INICIAR SESSIÓ SI JA TENS COMTE-->        
+    <div class="col"> 
+     <h2>Iniciar sessió</h2>
+          <form >
+            <label>Correu electrònic:</label><br>
+            <input type="email" name="email"><br><br>
+
+            <label>Contrasenya:</label><br>
+            <input type="password" name="contrasenya"><br><br>
+
+            <button class="btn btn-primary" type="submit">Iniciar sessió</button>
+          </form>  
+    </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </section>
+
+    </section>
+
+    
+<!--TEXT PER ESCRIURE TUS DUDAS I TAL-->    
+<section id="Posa't en Contacte" style="height:auto; background-color:#222;color:white">    
+<div class="container" >
+  <div class="row">
+    <div class="col">
+      <h2 >Posa't en contacte</h2>
+      <form>
+        <div class="mb-3">
+          <label for="assumpte" class="form-label">Assumpte</label>
+          <input type="text" id="assumpte" name="assumpte" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label for="missatge" class="form-label">Missatge</label>
+          <textarea id="missatge" name="missatge" class="form-control" rows="6" placeholder="Escriu aquí el teu missatge..."></textarea>
+        </div>
+        <p style="color: rgb(16, 125, 16);">
+          Per a qualsevol dubte o suggeriment, si us plau, envieu-nos un missatge. Us respondrem en un termini màxim de 48 hores.
+        </p>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+</div>
+  </section>
+
+  <!-- Footer -->
+ <section>
+<footer class="footer">
+  <h2>GAMES, YES</h2>
+  <p>Júlia Domene, Laura Esteban, Ainhoa Martínez i Lluna Membrilla <br>2025 - Publicació electrònica, Grau en Mitjans Audiovisuals</p>
+</footer>
+
+  <!-- JS Bootstrap i efecte scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Canvi d'aparença en fer scroll
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.custom-navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Canvi de color de l'opció activa
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        navLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
